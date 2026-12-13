@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akademika Hub — Pusat Catatan, Pembahasan UAS &amp; Cheat Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-amber-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          AH
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base leading-none">Akademika Hub</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Pusat Pembelajaran Terpadu</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#beranda" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">Beranda</a>
+        <a href="#mata-kuliah" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">Mata Kuliah</a>
+        <a href="#cheatsheet" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">Cheat Sheet</a>
+        <a href="#tracker" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">Tracker &amp; Fokus</a>
+        <a href="#deploy" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 transition">GitHub &amp; Vercel</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-hero-open" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          Buka UAS Termo
+        </button>
+        <button id="mobile-menu-btn" aria-label="Buka menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#beranda" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Beranda</a>
+      <a href="#mata-kuliah" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Mata Kuliah</a>
+      <a href="#cheatsheet" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Cheat Sheet</a>
+      <a href="#tracker" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Tracker &amp; Fokus</a>
+      <a href="#deploy" class="block px-3 py-2 rounded-lg hover:bg-slate-100">GitHub &amp; Vercel</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Siap Deploy ke GitHub &amp; Vercel
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Satu Rumah Terpusat untuk Semua Catatan &amp; Pembahasan Kuliah.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Kumpulan pembahasan soal UTS/UAS, skema proses teknik, diagram termodinamika, dan <em>cheat sheet</em> interaktif dalam satu portal statis yang ringan, rapi, dan mudah dikembangkan tiap semester.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="btn-primary-termo" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg">
+            Buka Pembahasan UAS Termodinamika →
+          </button>
+          <a href="#mata-kuliah" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition">
+            Lihat Katalog Materi
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Active Module Preview -->
+      <div class="lg:col-span-5 bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Modul Aktif Terbaru</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Ready</span>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">TK3081 – Termodinamika Dasar A</h2>
+          <p class="text-xs text-slate-300 mt-1">Pembahasan lengkap 17 Soal UAS &amp; Ujian Modul II (2020–2026), 11 Engineering Schematics, Diagram $P\text{–}H$, dan Cheat Sheet.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div class="bg-slate-900/50 rounded-xl p-2.5 border border-white/10">
+            <div class="text-base font-extrabold text-amber-300">17</div>
+            <div class="text-[11px] text-slate-300">Soal UAS</div>
+          </div>
+          <div class="bg-slate-900/50 rounded-xl p-2.5 border border-white/10">
+            <div class="text-base font-extrabold text-sky-300">11</div>
+            <div class="text-[11px] text-slate-300">Schematic</div>
+          </div>
+          <div class="bg-slate-900/50 rounded-xl p-2.5 border border-white/10">
+            <div class="text-base font-extrabold text-emerald-300" id="hero-progress-pct">0%</div>
+            <div class="text-[11px] text-slate-300">Dikuasai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+    <!-- ==================== SECTION 1: MATA KULIAH & MODUL ==================== -->
+    <section id="mata-kuliah" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Katalog Pembelajaran</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Daftar Mata Kuliah &amp; Arsip Soal</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex gap-1.5" id="status-filters">
+            <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Semua</button>
+            <button data-filter="ready" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Tersedia</button>
+            <button data-filter="planned" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Slot Mendatang</button>
+          </div>
+          <input id="course-search" type="text" placeholder="Cari matkul / kode..."
+            class="px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+      </div>
+
+      <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== SECTION 2: CHEAT SHEET VAULT ==================== -->
+    <section id="cheatsheet" class="space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Referensi Cepat Lintas Matkul</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Quick Cheat Sheet &amp; Konversi Teknik</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-2">Konstanta Gas &amp; Standar</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li><strong>R:</strong> 8.314 kJ/(kmol·K) = 83.14 cm³·bar/(mol·K)</li>
+            <li><strong>R (British):</strong> 10.732 psia·ft³/(lbmol·°R)</li>
+            <li><strong>Molar Volume Gas:</strong> 379.6 scf/lbmol (60°F, 14.7 psia)</li>
+            <li><strong>1 lbmol:</strong> 453.592 mol = 0.4536 kmol</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-2">Konversi Energi, Daya &amp; Pendinginan</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li><strong>1 kW:</strong> 1 kJ/s = 1.34102 HP</li>
+            <li><strong>1 HP:</strong> 2544.5 Btu/hr = 42.41 Btu/min</li>
+            <li><strong>1 Btu:</strong> 1.055 kJ | <strong>1 kcal:</strong> 4.184 kJ</li>
+            <li><strong>1 ton refrig:</strong> 200 Btu/min = 211 kJ/min</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-slate-900 text-sm mb-2">Aturan Emas Efisiensi &amp; Fasa</h3>
+          <ul class="text-xs text-slate-600 space-y-1.5">
+            <li><strong>Turbin (hasilkan kerja):</strong> W_akt = η_T · W_s</li>
+            <li><strong>Kompresor/Pompa (butuh kerja):</strong> W_akt = W_s / η_C</li>
+            <li><strong>Cek 2 Fasa:</strong> P_dew &lt; P &lt; P_bubble</li>
+            <li><strong>Ekspansi Katup:</strong> Isentalpik (H₁ = H₄)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: TRACKER BELAJAR & POMODORO ==================== -->
+    <section id="tracker" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Checklist Progress -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Progress Belajar</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Checklist Penguasaan Materi UAS</h2>
+          </div>
+          <span id="tracker-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">0 / 5 Selesai</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="tracker-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="checklist-items" class="space-y-2"></div>
+      </div>
+
+      <!-- Focus Timer (Pomodoro) -->
+      <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Timer Fokus Belajar</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Pomodoro 25 Menit</h2>
+          <p class="text-xs text-slate-300 mt-1">Gunakan untuk latihan 1–2 soal UAS tanpa distraksi.</p>
+        </div>
+        <div class="text-center py-4 bg-white/5 rounded-2xl border border-white/10">
+          <div id="timer-display" class="text-4xl sm:text-5xl font-extrabold tracking-tight font-mono text-amber-300">25:00</div>
+          <div id="timer-status" class="text-xs text-slate-400 mt-1">Siap mulai sesi fokus</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="timer-toggle" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">Mulai</button>
+          <button id="timer-reset" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: PANDUAN GITHUB & VERCEL ==================== -->
+    <section id="deploy" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Arsitektur Terpusat</span>
+          <h2 class="text-xl font-extrabold text-slate-900">Struktur Repo GitHub &amp; Cara Tambah Materi di Vercel</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs">learning-hub/
+├── index.html          # Landing page ini
+├── vercel.json         # Clean URLs &amp; headers
+├── README.md           # Panduan deploy
+└── materi/
+    └── termodinamika-dasar-a/
+        └── uas.html    # Pembahasan UAS TK3081</pre>
+        <div class="space-y-2.5 text-slate-700">
+          <p><strong>1. Push ke GitHub:</strong> Upload isi folder project (sudah tersedia di file ZIP) ke repository GitHub baru milikmu.</p>
+          <p><strong>2. Hubungkan ke Vercel:</strong> Di <em>vercel.com</em>, klik <strong>Add New Project</strong> → Import repo GitHub → langsung klik <strong>Deploy</strong> (tanpa perlu konfigurasi build).</p>
+          <p><strong>3. Tambah Materi Baru Kapan Saja:</strong> Simpan file HTML baru di folder <code class="bg-slate-100 px-1.5 py-0.5 rounded">materi/&lt;matkul&gt;/&lt;judul&gt;.html</code>, lalu tambahkan 1 entri di array <code class="bg-slate-100 px-1.5 py-0.5 rounded">MODULES</code> di <code class="bg-slate-100 px-1.5 py-0.5 rounded">index.html</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Akademika Hub • Portal Pembelajaran Pribadi (GitHub + Vercel Ready)</span>
+      <span>TK3081 Termodinamika Dasar A &amp; Mata Kuliah Teknik</span>
+    </div>
+  </footer>
+
+  <!-- In-page Preview Modal (for Canvas preview safety) -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Judul Modul</h3>
+        <button id="modal-close" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+        <strong>Route di GitHub / Vercel:</strong><br/>
+        <code id="modal-route" class="text-amber-700 font-mono break-all"></code>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="modal-ok" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set to false in production (GitHub/Vercel) so links navigate directly to relative .html pages
+    const IS_CANVAS_PREVIEW = false;
+
+    const MODULES = [
+      {
+        id: "tk3081-uas",
+        code: "TK3081",
+        title: "Termodinamika Dasar A — Pembahasan UAS",
+        desc: "17 soal UAS & Ujian Modul II (2020–2026) terkategorisasi per materi, 11 engineering schematics, diagram P–H, dan Cheat Sheet.",
+        url: "materi/termodinamika-dasar-a/uas.html",
+        status: "ready",
+        badge: "Tersedia • 17 Soal",
+        color: "amber"
+      },
+      {
+        id: "mekflu-slot",
+        code: "SLOT 02",
+        title: "Mekanika Fluida & Hidraulika",
+        desc: "Slot siap pakai untuk catatan aliran pipa, kehilangan tekanan (head loss), pompa, dan pembahasan UTS/UAS.",
+        url: "materi/mekanika-fluida/index.html",
+        status: "planned",
+        badge: "Slot Mendatang",
+        color: "sky"
+      },
+      {
+        id: "reservoir-slot",
+        code: "SLOT 03",
+        title: "Teknik Reservoir & Petrofisika",
+        desc: "Slot siap pakai untuk persamaan material balance, sifat batuan/fluida reservoir, dan latihan soal.",
+        url: "materi/teknik-reservoir/index.html",
+        status: "planned",
+        badge: "Slot Mendatang",
+        color: "emerald"
+      },
+      {
+        id: "mattek-slot",
+        code: "SLOT 04",
+        title: "Matematika Teknik & Metode Numerik",
+        desc: "Slot siap pakai untuk ringkasan PDB/PDP, interpolasi, integrasi numerik, dan kode Python.",
+        url: "materi/matematika-teknik/index.html",
+        status: "planned",
+        badge: "Slot Mendatang",
+        color: "indigo"
+      }
+    ];
+
+    const CHECKLIST = [
+      { id: "c1", label: "Materi 1: EOS, Maxwell & Generalized Correlations (CO₂ EOR, 1-Butene)" },
+      { id: "c2", label: "Materi 2: Termodinamika Larutan (Partial Molar Volume)" },
+      { id: "c3", label: "Materi 3: VLE, Hukum Raoult, Flash & Eksperimen PVT" },
+      { id: "c4", label: "Materi 4: Turbin, Kompresor & Siklus Rankine (5 MW – 56.4 MW)" },
+      { id: "c5", label: "Materi 5: Siklus Refrigerasi R134a / HFC-134a & Diagram P–H" }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+
+      // Modal helpers
+      const modal = document.getElementById("preview-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalRoute = document.getElementById("modal-route");
+      const closeModal = () => modal.classList.add("hidden");
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-ok").addEventListener("click", closeModal);
+
+      function openModule(mod) {
+        if (!IS_CANVAS_PREVIEW && mod.status === "ready") {
+          window.location.href = mod.url;
+          return;
+        }
+        modalTitle.textContent = `${mod.code} — ${mod.title}`;
+        modalDesc.textContent = mod.status === "ready"
+          ? "Di GitHub / Vercel (dari file ZIP), tombol ini langsung membuka halaman pembahasan UAS lengkap. Di pratinjau terisolasi ini, file dibuka terpisah di tab Canvas sebelumnya."
+          : "Ini adalah slot template untuk mata kuliah berikutnya. Cukup simpan file HTML barumu di path di bawah dan ubah status menjadi 'ready' di index.html.";
+        modalRoute.textContent = mod.url;
+        modal.classList.remove("hidden");
+      }
+
+      document.getElementById("btn-hero-open").addEventListener("click", () => openModule(MODULES[0]));
+      document.getElementById("btn-primary-termo").addEventListener("click", () => openModule(MODULES[0]));
+
+      // Render course cards
+      const grid = document.getElementById("course-grid");
+      const searchInput = document.getElementById("course-search");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let activeFilter = "all";
+
+      function renderCourses() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = MODULES.filter(m => {
+          const matchStatus = activeFilter === "all" || m.status === activeFilter;
+          const matchText = !q || m.title.toLowerCase().includes(q) || m.code.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+          return matchStatus && matchText;
+        });
+
+        grid.innerHTML = "";
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">Tidak ada mata kuliah yang cocok.</div>';
+          return;
+        }
+
+        filtered.forEach(m => {
+          const isReady = m.status === "ready";
+          const card = document.createElement("div");
+          card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition";
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-900 text-white">${m.code}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isReady ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-600"}">${m.badge}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${m.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <code class="text-[11px] text-slate-400 truncate">${m.url}</code>
+              <button class="open-mod-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold ${isReady ? "bg-amber-500 hover:bg-amber-400 text-slate-950" : "bg-slate-100 hover:bg-slate-200 text-slate-700"} transition">
+                ${isReady ? "Buka →" : "Info Slot"}
+              </button>
+            </div>
+          `;
+          card.querySelector(".open-mod-btn").addEventListener("click", () => openModule(m));
+          grid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          filterBtns.forEach(b => {
+            b.className = b === btn
+              ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white"
+              : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100";
+          });
+          renderCourses();
+        });
+      });
+      searchInput.addEventListener("input", renderCourses);
+      renderCourses();
+
+      // Study Checklist with safe localStorage
+      const checklistEl = document.getElementById("checklist-items");
+      const trackerBadge = document.getElementById("tracker-badge");
+      const trackerBar = document.getElementById("tracker-bar");
+      const heroPct = document.getElementById("hero-progress-pct");
+
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("akademika_progress") || "{}"); } catch (e) { saved = {}; }
+
+      function updateProgressUI() {
+        const done = CHECKLIST.filter(c => saved[c.id]).length;
+        const pct = Math.round((done / CHECKLIST.length) * 100);
+        trackerBadge.textContent = `${done} / ${CHECKLIST.length} Selesai`;
+        trackerBar.style.width = `${pct}%`;
+        heroPct.textContent = `${pct}%`;
+      }
+
+      CHECKLIST.forEach(item => {
+        const row = document.createElement("label");
+        row.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition";
+        row.innerHTML = `
+          <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" ${saved[item.id] ? "checked" : ""} />
+          <span class="text-xs sm:text-sm font-medium text-slate-700">${item.label}</span>
+        `;
+        const cb = row.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          try { localStorage.setItem("akademika_progress", JSON.stringify(saved)); } catch (e) {}
+          updateProgressUI();
+        });
+        checklistEl.appendChild(row);
+      });
+      updateProgressUI();
+
+      // Pomodoro Timer
+      let secondsLeft = 25 * 60;
+      let timerId = null;
+      const timerDisplay = document.getElementById("timer-display");
+      const timerStatus = document.getElementById("timer-status");
+      const timerToggle = document.getElementById("timer-toggle");
+
+      function renderTimer() {
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+        const s = String(secondsLeft % 60).padStart(2, "0");
+        timerDisplay.textContent = `${m}:${s}`;
+      }
+
+      timerToggle.addEventListener("click", () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerToggle.textContent = "Lanjut";
+          timerStatus.textContent = "Dijeda";
+        } else {
+          timerToggle.textContent = "Jeda";
+          timerStatus.textContent = "Sedang fokus belajar...";
+          timerId = setInterval(() => {
+            if (secondsLeft > 0) {
+              secondsLeft--;
+              renderTimer();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              timerToggle.textContent = "Mulai";
+              timerStatus.textContent = "Sesi 25 menit selesai! Istirahat sebentar.";
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById("timer-reset").addEventListener("click", () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        secondsLeft = 25 * 60;
+        renderTimer();
+        timerToggle.textContent = "Mulai";
+        timerStatus.textContent = "Siap mulai sesi fokus";
+      });
+    });
+  </script>
+</body>
+</html>
